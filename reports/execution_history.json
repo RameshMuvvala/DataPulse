@@ -1,0 +1,247 @@
+[
+  {
+    "recorded_at": "2026-12-22T17:37:30+00:00",
+    "cycle_id": "baseline-verify",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.453,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T17:37:35+00:00",
+    "cycle_id": "pull-the-plug-verify",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": true,
+    "skipped_stages": [
+      "etl_pipeline"
+    ],
+    "duration_seconds": 0.391,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T17:49:31+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-49-23-116Z-c001",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.516,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T17:51:42+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c001",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.391,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T18:06:45+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c002",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.406,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T18:21:48+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c003",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.407,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T18:36:51+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c004",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.422,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T18:51:54+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c005",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.406,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T19:06:57+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c006",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.437,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T19:21:59+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c007",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.422,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T19:37:02+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c008",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.406,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T19:52:05+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c009",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.422,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T20:07:08+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c010",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.438,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T20:22:11+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c011",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.438,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T20:37:13+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c012",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.422,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T20:52:16+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c013",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.422,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T21:07:19+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c014",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.406,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T21:22:22+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c015",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.422,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T21:37:25+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c016",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.437,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T21:52:27+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c017",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.438,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T22:07:30+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c018",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.437,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T22:22:33+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c019",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.438,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T22:37:36+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c020",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.438,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T22:52:39+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c021",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.438,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T23:07:42+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c022",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.422,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T23:22:46+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c023",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.875,
+    "completed_stages": 7
+  },
+  {
+    "recorded_at": "2026-12-22T23:37:51+00:00",
+    "cycle_id": "omega-shift-2026-12-22T17-51-40-907Z-c024",
+    "status": "SUCCESS",
+    "resumed_from_checkpoint": false,
+    "skipped_stages": [],
+    "duration_seconds": 0.875,
+    "completed_stages": 7
+  }
+]

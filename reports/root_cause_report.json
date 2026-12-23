@@ -1,0 +1,48 @@
+{
+  "stage": "root_cause_analysis",
+  "generated_at": "2026-12-22T23:37:51+00:00",
+  "total_findings": 5,
+  "high_severity_count": 3,
+  "findings": [
+    {
+      "id": "RC-SCHEMA-01",
+      "severity": "HIGH",
+      "category": "schema_drift",
+      "summary": "Schema mismatch normalized via alias rules: {'txn_amount': 'transaction_amount'}",
+      "likely_cause": "Upstream producer renamed or omitted expected transaction fields.",
+      "recommended_action": "Verify upstream contract; keep alias mapping active and monitor missing columns."
+    },
+    {
+      "id": "RC-NULL-01",
+      "severity": "MEDIUM",
+      "category": "missing_customer_id",
+      "summary": "513 records missing customer_id.",
+      "likely_cause": "Guest checkout path or partial payload ingestion dropped customer identifiers.",
+      "recommended_action": "Quarantine records lacking customer_id rather than inventing fake IDs."
+    },
+    {
+      "id": "RC-DUP-01",
+      "severity": "HIGH",
+      "category": "duplicate_transaction_id",
+      "summary": "200 duplicate transaction_id rows detected.",
+      "likely_cause": "At-least-once webhook retry or overlapping batch export window.",
+      "recommended_action": "Keep first occurrence and quarantine duplicate rows with audit trail."
+    },
+    {
+      "id": "RC-VAL-01",
+      "severity": "HIGH",
+      "category": "invalid_field_values",
+      "summary": "Invalid values found: amounts=27, quantities=26, dates=28.",
+      "likely_cause": "Malformed client input, refund sign errors, or unparseable timestamp formats.",
+      "recommended_action": "Quarantine invalid rows for review; never overwrite financial amounts blindly."
+    },
+    {
+      "id": "RC-OUTLIER-01",
+      "severity": "MEDIUM",
+      "category": "statistical_outliers",
+      "summary": "230 Z-score outliers and 332 IQR outliers flagged for review.",
+      "likely_cause": "Bulk enterprise purchases, promotional spikes, or pricing-unit errors.",
+      "recommended_action": "Retain valid outliers in repaired output tagged `needs_outlier_review=True`."
+    }
+  ]
+}

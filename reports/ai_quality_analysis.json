@@ -1,0 +1,48 @@
+{
+  "stage": "data_quality_agent",
+  "agent": "DataQualityAgent",
+  "generated_at": "2026-12-22T23:37:51+00:00",
+  "analysis_mode": "deterministic_rules",
+  "risk_level": "HIGH",
+  "summary": "Inspected 10200 records (quality score 92.22/100). Detected 513 missing customer IDs, 200 duplicates, 230 Z-score outliers, and 332 IQR outliers. Prepared 6 safe rule-governed action(s).",
+  "recommended_actions": [
+    {
+      "action": "ACCEPT_SCHEMA_ALIASES",
+      "target": "schema",
+      "priority": "P1",
+      "reason": "Normalized column aliases: {'txn_amount': 'transaction_amount'}"
+    },
+    {
+      "action": "QUARANTINE_DUPLICATES",
+      "target": "transaction_id",
+      "priority": "P1",
+      "reason": "200 duplicate IDs detected."
+    },
+    {
+      "action": "QUARANTINE_MISSING_CUSTOMER_ID",
+      "target": "customer_id",
+      "priority": "P2",
+      "reason": "513 records missing customer_id."
+    },
+    {
+      "action": "QUARANTINE_INVALID_VALUES",
+      "target": "amount_quantity_date",
+      "priority": "P1",
+      "reason": "Records contain negative/zero amounts or quantities, or invalid dates."
+    },
+    {
+      "action": "TAG_OUTLIERS_FOR_REVIEW",
+      "target": "transaction_amount",
+      "priority": "P2",
+      "reason": "332 outlier rows require review tagging."
+    },
+    {
+      "action": "FLAG_OPERATOR_ATTENTION",
+      "target": "morning_report",
+      "priority": "P1",
+      "reason": "3 high-severity root-cause findings."
+    }
+  ],
+  "total_records": 10200,
+  "quality_score": 92.22
+}

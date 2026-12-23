@@ -1,0 +1,792 @@
+2026-12-22T17:51:40.913Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T17:51:40.937Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T17:51:40.941Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=generate_batch] reusing existing batch batch_001.csv
+2026-12-22T17:51:40.953Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T17:51:41+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] started fresh cycle with 7 stages
+2026-12-22T17:51:41+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T17:51:41+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T17:51:41+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T17:51:41+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.25, 'missing_customer_ids': 511, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T17:51:41+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T17:51:42+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=anomaly_detection] completed stage in 0.031s metrics={'z_score_outliers': 227, 'iqr_outliers': 332, 'psi_amount': 0.0508, 'duration_seconds': 0.031}
+2026-12-22T17:51:42+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T17:51:42+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T17:51:42+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T17:51:42+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T17:51:42+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T17:51:42+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9422, 'quarantined': 778, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T17:51:42+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T17:51:42+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=validation_agent] completed stage in 0.079s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.079}
+2026-12-22T17:51:42+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] cycle completed SUCCESS in 0.391s (resumed=False, skipped=0)
+2026-12-22T17:51:42.329Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c001 status=SUCCESS resumed=False duration=0.391s
+2026-12-22T17:51:42.341Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T17:51:42.634Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T17:51:42.647Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T17:51:42.650Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T17:51:42.663Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T17:51:42.774Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T17:51:42.784Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T17:51:42.797Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T17:51:42.808Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] workflow run=workflow_run_32228096-cb2f-4eea-88d4-f9380c4026fb status=succeeded supersteps=6
+2026-12-22T17:51:42.810Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c001] completed cycle 1 via @future-agi/omega-core
+2026-12-22T17:51:42.811Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T18:06:42.837Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T18:06:42.857Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T18:06:43.724Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_002.csv
+2026-12-22T18:06:43.737Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T18:06:44+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] started fresh cycle with 7 stages
+2026-12-22T18:06:44+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T18:06:44+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T18:06:44+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T18:06:44+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.26, 'missing_customer_ids': 507, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T18:06:44+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T18:06:44+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=anomaly_detection] completed stage in 0.062s metrics={'z_score_outliers': 228, 'iqr_outliers': 346, 'psi_amount': 0.0402, 'duration_seconds': 0.062}
+2026-12-22T18:06:44+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T18:06:44+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=root_cause_analysis] completed stage in 0.016s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.016}
+2026-12-22T18:06:44+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T18:06:44+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T18:06:44+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T18:06:44+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=repair_agent] completed stage in 0.062s metrics={'repaired': 9423, 'quarantined': 777, 'conserved': True, 'duration_seconds': 0.062}
+2026-12-22T18:06:44+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T18:06:45+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=validation_agent] completed stage in 0.062s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.062}
+2026-12-22T18:06:45+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] cycle completed SUCCESS in 0.406s (resumed=False, skipped=0)
+2026-12-22T18:06:45.113Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c002 status=SUCCESS resumed=False duration=0.406s
+2026-12-22T18:06:45.125Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T18:06:45.430Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T18:06:45.442Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T18:06:45.445Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T18:06:45.457Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T18:06:45.564Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T18:06:45.576Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T18:06:45.588Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T18:06:45.602Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] workflow run=workflow_run_bcb45c7c-6914-4f0c-8f69-a634095e3018 status=succeeded supersteps=6
+2026-12-22T18:06:45.604Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c002] completed cycle 2 via @future-agi/omega-core
+2026-12-22T18:06:45.607Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T18:21:45.623Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T18:21:45.644Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T18:21:47.355Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_003.csv
+2026-12-22T18:21:47.368Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T18:21:48+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] started fresh cycle with 7 stages
+2026-12-22T18:21:48+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T18:21:48+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=etl_pipeline] completed stage in 0.063s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.063}
+2026-12-22T18:21:48+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T18:21:48+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.24, 'missing_customer_ids': 512, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T18:21:48+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T18:21:48+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=anomaly_detection] completed stage in 0.063s metrics={'z_score_outliers': 230, 'iqr_outliers': 346, 'psi_amount': 0.0452, 'duration_seconds': 0.063}
+2026-12-22T18:21:48+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T18:21:48+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T18:21:48+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T18:21:48+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T18:21:48+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T18:21:48+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=repair_agent] completed stage in 0.079s metrics={'repaired': 9425, 'quarantined': 775, 'conserved': True, 'duration_seconds': 0.079}
+2026-12-22T18:21:48+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T18:21:48+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=validation_agent] completed stage in 0.078s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.078}
+2026-12-22T18:21:48+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] cycle completed SUCCESS in 0.407s (resumed=False, skipped=0)
+2026-12-22T18:21:48.784Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c003 status=SUCCESS resumed=False duration=0.407s
+2026-12-22T18:21:48.797Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T18:21:49.118Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T18:21:49.131Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T18:21:49.134Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T18:21:49.147Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T18:21:49.253Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T18:21:49.265Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T18:21:49.277Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T18:21:49.290Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] workflow run=workflow_run_813461f1-2286-4e5a-97c7-4802573ecfd2 status=succeeded supersteps=6
+2026-12-22T18:21:49.295Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c003] completed cycle 3 via @future-agi/omega-core
+2026-12-22T18:21:49.297Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T18:36:49.306Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T18:36:49.328Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T18:36:50.217Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_004.csv
+2026-12-22T18:36:50.229Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T18:36:51+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] started fresh cycle with 7 stages
+2026-12-22T18:36:51+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T18:36:51+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=etl_pipeline] completed stage in 0.063s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.063}
+2026-12-22T18:36:51+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T18:36:51+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.2, 'missing_customer_ids': 514, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T18:36:51+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T18:36:51+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 228, 'iqr_outliers': 344, 'psi_amount': 0.0439, 'duration_seconds': 0.047}
+2026-12-22T18:36:51+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T18:36:51+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T18:36:51+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T18:36:51+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T18:36:51+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T18:36:51+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9422, 'quarantined': 778, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T18:36:51+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T18:36:51+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=validation_agent] completed stage in 0.079s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.079}
+2026-12-22T18:36:51+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] cycle completed SUCCESS in 0.422s (resumed=False, skipped=0)
+2026-12-22T18:36:51.594Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c004 status=SUCCESS resumed=False duration=0.422s
+2026-12-22T18:36:51.607Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T18:36:51.885Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T18:36:51.898Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T18:36:51.900Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T18:36:51.913Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T18:36:52.013Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T18:36:52.026Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T18:36:52.038Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T18:36:52.051Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] workflow run=workflow_run_8dcebaab-55a2-4208-b137-ab5a3a8b7555 status=succeeded supersteps=6
+2026-12-22T18:36:52.053Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c004] completed cycle 4 via @future-agi/omega-core
+2026-12-22T18:36:52.054Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T18:51:52.068Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T18:51:52.086Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T18:51:52.954Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_005.csv
+2026-12-22T18:51:52.967Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T18:51:53+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] started fresh cycle with 7 stages
+2026-12-22T18:51:53+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T18:51:53+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T18:51:53+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T18:51:53+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.22, 'missing_customer_ids': 513, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T18:51:53+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T18:51:54+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 228, 'iqr_outliers': 344, 'psi_amount': 0.0415, 'duration_seconds': 0.047}
+2026-12-22T18:51:54+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T18:51:54+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=root_cause_analysis] completed stage in 0.032s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.032}
+2026-12-22T18:51:54+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T18:51:54+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=data_quality_agent] completed stage in 0.015s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.015}
+2026-12-22T18:51:54+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T18:51:54+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=repair_agent] completed stage in 0.062s metrics={'repaired': 9425, 'quarantined': 775, 'conserved': True, 'duration_seconds': 0.062}
+2026-12-22T18:51:54+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T18:51:54+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=validation_agent] completed stage in 0.078s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.078}
+2026-12-22T18:51:54+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] cycle completed SUCCESS in 0.406s (resumed=False, skipped=0)
+2026-12-22T18:51:54.347Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c005 status=SUCCESS resumed=False duration=0.406s
+2026-12-22T18:51:54.363Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T18:51:54.644Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T18:51:54.656Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T18:51:54.659Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T18:51:54.672Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T18:51:54.775Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T18:51:54.787Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T18:51:54.800Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T18:51:54.813Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] workflow run=workflow_run_ea15ee17-591f-48f9-83a7-49ab095300c0 status=succeeded supersteps=6
+2026-12-22T18:51:54.815Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c005] completed cycle 5 via @future-agi/omega-core
+2026-12-22T18:51:54.818Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T19:06:54.831Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T19:06:54.850Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T19:06:55.740Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_006.csv
+2026-12-22T19:06:55.753Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T19:06:56+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] started fresh cycle with 7 stages
+2026-12-22T19:06:56+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T19:06:56+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=etl_pipeline] completed stage in 0.078s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.078}
+2026-12-22T19:06:56+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T19:06:56+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.22, 'missing_customer_ids': 512, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T19:06:56+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T19:06:56+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 234, 'iqr_outliers': 335, 'psi_amount': 0.0446, 'duration_seconds': 0.047}
+2026-12-22T19:06:56+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T19:06:56+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T19:06:56+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T19:06:56+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=data_quality_agent] completed stage in 0.015s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.015}
+2026-12-22T19:06:56+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T19:06:56+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=repair_agent] completed stage in 0.062s metrics={'repaired': 9427, 'quarantined': 773, 'conserved': True, 'duration_seconds': 0.062}
+2026-12-22T19:06:56+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T19:06:57+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=validation_agent] completed stage in 0.078s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.078}
+2026-12-22T19:06:57+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] cycle completed SUCCESS in 0.437s (resumed=False, skipped=0)
+2026-12-22T19:06:57.133Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c006 status=SUCCESS resumed=False duration=0.437s
+2026-12-22T19:06:57.146Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T19:06:57.417Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T19:06:57.430Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T19:06:57.434Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T19:06:57.446Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T19:06:57.548Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T19:06:57.560Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T19:06:57.574Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T19:06:57.586Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] workflow run=workflow_run_400f92ef-ef4c-4465-808a-663829909cbd status=succeeded supersteps=6
+2026-12-22T19:06:57.589Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c006] completed cycle 6 via @future-agi/omega-core
+2026-12-22T19:06:57.591Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T19:21:57.612Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T19:21:57.637Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T19:21:58.496Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_007.csv
+2026-12-22T19:21:58.509Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T19:21:59+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] started fresh cycle with 7 stages
+2026-12-22T19:21:59+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T19:21:59+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=etl_pipeline] completed stage in 0.063s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.063}
+2026-12-22T19:21:59+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T19:21:59+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=quality_checks] completed stage in 0.046s metrics={'quality_score': 92.25, 'missing_customer_ids': 510, 'duplicates': 200, 'duration_seconds': 0.046}
+2026-12-22T19:21:59+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T19:21:59+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 218, 'iqr_outliers': 317, 'psi_amount': 0.0469, 'duration_seconds': 0.047}
+2026-12-22T19:21:59+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T19:21:59+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T19:21:59+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T19:21:59+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=data_quality_agent] completed stage in 0.015s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.015}
+2026-12-22T19:21:59+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T19:21:59+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=repair_agent] completed stage in 0.063s metrics={'repaired': 9426, 'quarantined': 774, 'conserved': True, 'duration_seconds': 0.063}
+2026-12-22T19:21:59+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T19:21:59+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=validation_agent] completed stage in 0.078s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.078}
+2026-12-22T19:21:59+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] cycle completed SUCCESS in 0.422s (resumed=False, skipped=0)
+2026-12-22T19:21:59.927Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c007 status=SUCCESS resumed=False duration=0.422s
+2026-12-22T19:21:59.940Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T19:22:00.232Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T19:22:00.246Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T19:22:00.248Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T19:22:00.261Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T19:22:00.367Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T19:22:00.380Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T19:22:00.393Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T19:22:00.405Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] workflow run=workflow_run_7762cac8-e63e-4f54-9de4-ecd8a05cb233 status=succeeded supersteps=6
+2026-12-22T19:22:00.407Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c007] completed cycle 7 via @future-agi/omega-core
+2026-12-22T19:22:00.408Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T19:37:00.423Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T19:37:00.441Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T19:37:01.346Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_008.csv
+2026-12-22T19:37:01.361Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T19:37:02+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] started fresh cycle with 7 stages
+2026-12-22T19:37:02+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T19:37:02+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T19:37:02+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T19:37:02+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.19, 'missing_customer_ids': 516, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T19:37:02+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T19:37:02+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=anomaly_detection] completed stage in 0.046s metrics={'z_score_outliers': 228, 'iqr_outliers': 318, 'psi_amount': 0.0493, 'duration_seconds': 0.046}
+2026-12-22T19:37:02+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T19:37:02+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=root_cause_analysis] completed stage in 0.016s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.016}
+2026-12-22T19:37:02+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T19:37:02+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T19:37:02+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T19:37:02+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9422, 'quarantined': 778, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T19:37:02+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T19:37:02+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=validation_agent] completed stage in 0.078s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.078}
+2026-12-22T19:37:02+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] cycle completed SUCCESS in 0.406s (resumed=False, skipped=0)
+2026-12-22T19:37:02.741Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c008 status=SUCCESS resumed=False duration=0.406s
+2026-12-22T19:37:02.755Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T19:37:03.036Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T19:37:03.050Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T19:37:03.052Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T19:37:03.066Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T19:37:03.170Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T19:37:03.183Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T19:37:03.199Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T19:37:03.210Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] workflow run=workflow_run_66579273-7fcb-40e8-b8e3-1400017cac29 status=succeeded supersteps=6
+2026-12-22T19:37:03.213Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c008] completed cycle 8 via @future-agi/omega-core
+2026-12-22T19:37:03.216Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T19:52:03.227Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T19:52:03.249Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T19:52:04.114Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_009.csv
+2026-12-22T19:52:04.128Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T19:52:05+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] started fresh cycle with 7 stages
+2026-12-22T19:52:05+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T19:52:05+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T19:52:05+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T19:52:05+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.25, 'missing_customer_ids': 510, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T19:52:05+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T19:52:05+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 224, 'iqr_outliers': 326, 'psi_amount': 0.0406, 'duration_seconds': 0.047}
+2026-12-22T19:52:05+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T19:52:05+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=root_cause_analysis] completed stage in 0.015s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.015}
+2026-12-22T19:52:05+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T19:52:05+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T19:52:05+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T19:52:05+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=repair_agent] completed stage in 0.063s metrics={'repaired': 9426, 'quarantined': 774, 'conserved': True, 'duration_seconds': 0.063}
+2026-12-22T19:52:05+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T19:52:05+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=validation_agent] completed stage in 0.063s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.063}
+2026-12-22T19:52:05+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] cycle completed SUCCESS in 0.422s (resumed=False, skipped=0)
+2026-12-22T19:52:05.571Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c009 status=SUCCESS resumed=False duration=0.422s
+2026-12-22T19:52:05.584Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T19:52:05.868Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T19:52:05.882Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T19:52:05.884Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T19:52:05.899Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T19:52:06.006Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T19:52:06.021Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T19:52:06.034Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T19:52:06.046Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] workflow run=workflow_run_98d3bd68-d3d2-4cb1-a8b0-0b7350d520e4 status=succeeded supersteps=6
+2026-12-22T19:52:06.048Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c009] completed cycle 9 via @future-agi/omega-core
+2026-12-22T19:52:06.049Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T20:07:06.054Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T20:07:06.074Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T20:07:06.923Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_010.csv
+2026-12-22T20:07:06.937Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T20:07:07+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] started fresh cycle with 7 stages
+2026-12-22T20:07:07+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T20:07:07+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=etl_pipeline] completed stage in 0.063s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.063}
+2026-12-22T20:07:07+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T20:07:07+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.25, 'missing_customer_ids': 510, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T20:07:07+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T20:07:07+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 214, 'iqr_outliers': 325, 'psi_amount': 0.0407, 'duration_seconds': 0.047}
+2026-12-22T20:07:08+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T20:07:08+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T20:07:08+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T20:07:08+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T20:07:08+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T20:07:08+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9426, 'quarantined': 774, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T20:07:08+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T20:07:08+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=validation_agent] completed stage in 0.079s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.079}
+2026-12-22T20:07:08+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] cycle completed SUCCESS in 0.438s (resumed=False, skipped=0)
+2026-12-22T20:07:08.335Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c010 status=SUCCESS resumed=False duration=0.438s
+2026-12-22T20:07:08.348Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T20:07:08.631Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T20:07:08.645Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T20:07:08.648Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T20:07:08.661Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T20:07:08.766Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T20:07:08.783Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T20:07:08.813Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T20:07:08.834Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] workflow run=workflow_run_cf929234-9a7f-41ff-a317-33205050dc71 status=succeeded supersteps=6
+2026-12-22T20:07:08.837Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c010] completed cycle 10 via @future-agi/omega-core
+2026-12-22T20:07:08.838Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T20:22:08.843Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T20:22:08.861Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T20:22:09.711Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_011.csv
+2026-12-22T20:22:09.725Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T20:22:10+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] started fresh cycle with 7 stages
+2026-12-22T20:22:10+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T20:22:10+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=etl_pipeline] completed stage in 0.063s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.063}
+2026-12-22T20:22:10+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T20:22:10+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=quality_checks] completed stage in 0.063s metrics={'quality_score': 92.18, 'missing_customer_ids': 512, 'duplicates': 200, 'duration_seconds': 0.063}
+2026-12-22T20:22:10+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T20:22:10+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=anomaly_detection] completed stage in 0.046s metrics={'z_score_outliers': 219, 'iqr_outliers': 328, 'psi_amount': 0.0454, 'duration_seconds': 0.046}
+2026-12-22T20:22:10+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T20:22:10+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=root_cause_analysis] completed stage in 0.032s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.032}
+2026-12-22T20:22:10+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T20:22:10+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T20:22:10+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T20:22:10+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=repair_agent] completed stage in 0.062s metrics={'repaired': 9424, 'quarantined': 776, 'conserved': True, 'duration_seconds': 0.062}
+2026-12-22T20:22:10+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T20:22:11+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=validation_agent] completed stage in 0.062s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.062}
+2026-12-22T20:22:11+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] cycle completed SUCCESS in 0.438s (resumed=False, skipped=0)
+2026-12-22T20:22:11.109Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c011 status=SUCCESS resumed=False duration=0.438s
+2026-12-22T20:22:11.126Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T20:22:11.403Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T20:22:11.417Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T20:22:11.420Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T20:22:11.432Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T20:22:11.546Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T20:22:11.559Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T20:22:11.575Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T20:22:11.590Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] workflow run=workflow_run_6b5c11a0-7050-4cc6-ab84-7aec602bad6e status=succeeded supersteps=6
+2026-12-22T20:22:11.593Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c011] completed cycle 11 via @future-agi/omega-core
+2026-12-22T20:22:11.594Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T20:37:11.609Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T20:37:11.637Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T20:37:12.519Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_012.csv
+2026-12-22T20:37:12.533Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T20:37:13+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] started fresh cycle with 7 stages
+2026-12-22T20:37:13+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T20:37:13+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T20:37:13+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T20:37:13+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.25, 'missing_customer_ids': 508, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T20:37:13+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T20:37:13+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 232, 'iqr_outliers': 341, 'psi_amount': 0.0463, 'duration_seconds': 0.047}
+2026-12-22T20:37:13+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T20:37:13+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T20:37:13+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T20:37:13+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=data_quality_agent] completed stage in 0.031s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.031}
+2026-12-22T20:37:13+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T20:37:13+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9422, 'quarantined': 778, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T20:37:13+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T20:37:13+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=validation_agent] completed stage in 0.063s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.063}
+2026-12-22T20:37:13+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] cycle completed SUCCESS in 0.422s (resumed=False, skipped=0)
+2026-12-22T20:37:13.961Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c012 status=SUCCESS resumed=False duration=0.422s
+2026-12-22T20:37:13.976Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T20:37:14.271Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T20:37:14.286Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T20:37:14.289Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T20:37:14.302Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T20:37:14.411Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T20:37:14.425Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T20:37:14.442Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T20:37:14.459Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] workflow run=workflow_run_7b2af600-942c-4995-8d8a-e0a338763ee2 status=succeeded supersteps=6
+2026-12-22T20:37:14.461Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c012] completed cycle 12 via @future-agi/omega-core
+2026-12-22T20:37:14.462Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T20:52:14.476Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T20:52:14.497Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T20:52:15.368Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_013.csv
+2026-12-22T20:52:15.383Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T20:52:16+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] started fresh cycle with 7 stages
+2026-12-22T20:52:16+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T20:52:16+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T20:52:16+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T20:52:16+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.24, 'missing_customer_ids': 511, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T20:52:16+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T20:52:16+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 238, 'iqr_outliers': 342, 'psi_amount': 0.0425, 'duration_seconds': 0.047}
+2026-12-22T20:52:16+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T20:52:16+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=root_cause_analysis] completed stage in 0.032s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.032}
+2026-12-22T20:52:16+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T20:52:16+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T20:52:16+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T20:52:16+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=repair_agent] completed stage in 0.079s metrics={'repaired': 9426, 'quarantined': 774, 'conserved': True, 'duration_seconds': 0.079}
+2026-12-22T20:52:16+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T20:52:16+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=validation_agent] completed stage in 0.078s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.078}
+2026-12-22T20:52:16+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] cycle completed SUCCESS in 0.422s (resumed=False, skipped=0)
+2026-12-22T20:52:16.787Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c013 status=SUCCESS resumed=False duration=0.422s
+2026-12-22T20:52:16.800Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T20:52:17.088Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T20:52:17.103Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T20:52:17.105Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T20:52:17.118Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T20:52:17.231Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T20:52:17.260Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T20:52:17.275Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T20:52:17.288Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] workflow run=workflow_run_19d06d94-3118-40dd-84df-e252ca119fa3 status=succeeded supersteps=6
+2026-12-22T20:52:17.291Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c013] completed cycle 13 via @future-agi/omega-core
+2026-12-22T20:52:17.294Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T21:07:17.305Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T21:07:17.334Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T21:07:18.217Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_014.csv
+2026-12-22T21:07:18.232Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T21:07:19+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] started fresh cycle with 7 stages
+2026-12-22T21:07:19+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T21:07:19+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T21:07:19+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T21:07:19+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=quality_checks] completed stage in 0.063s metrics={'quality_score': 92.21, 'missing_customer_ids': 511, 'duplicates': 200, 'duration_seconds': 0.063}
+2026-12-22T21:07:19+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T21:07:19+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=anomaly_detection] completed stage in 0.046s metrics={'z_score_outliers': 229, 'iqr_outliers': 330, 'psi_amount': 0.041, 'duration_seconds': 0.046}
+2026-12-22T21:07:19+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T21:07:19+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=root_cause_analysis] completed stage in 0.016s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.016}
+2026-12-22T21:07:19+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T21:07:19+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=data_quality_agent] completed stage in 0.015s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.015}
+2026-12-22T21:07:19+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T21:07:19+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9427, 'quarantined': 773, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T21:07:19+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T21:07:19+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=validation_agent] completed stage in 0.063s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.063}
+2026-12-22T21:07:19+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] cycle completed SUCCESS in 0.406s (resumed=False, skipped=0)
+2026-12-22T21:07:19.589Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c014 status=SUCCESS resumed=False duration=0.406s
+2026-12-22T21:07:19.603Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T21:07:19.876Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T21:07:19.891Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T21:07:19.893Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T21:07:19.910Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T21:07:20.019Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T21:07:20.034Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T21:07:20.050Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T21:07:20.063Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] workflow run=workflow_run_407a745e-8847-4ef7-a832-aafc8a815609 status=succeeded supersteps=6
+2026-12-22T21:07:20.066Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c014] completed cycle 14 via @future-agi/omega-core
+2026-12-22T21:07:20.067Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T21:22:20.073Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T21:22:20.096Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T21:22:20.956Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_015.csv
+2026-12-22T21:22:20.971Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T21:22:21+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] started fresh cycle with 7 stages
+2026-12-22T21:22:21+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T21:22:21+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=etl_pipeline] completed stage in 0.078s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.078}
+2026-12-22T21:22:21+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T21:22:21+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=quality_checks] completed stage in 0.063s metrics={'quality_score': 92.23, 'missing_customer_ids': 512, 'duplicates': 200, 'duration_seconds': 0.063}
+2026-12-22T21:22:21+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T21:22:22+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=anomaly_detection] completed stage in 0.062s metrics={'z_score_outliers': 219, 'iqr_outliers': 336, 'psi_amount': 0.0413, 'duration_seconds': 0.062}
+2026-12-22T21:22:22+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T21:22:22+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T21:22:22+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T21:22:22+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T21:22:22+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T21:22:22+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=repair_agent] completed stage in 0.063s metrics={'repaired': 9423, 'quarantined': 777, 'conserved': True, 'duration_seconds': 0.063}
+2026-12-22T21:22:22+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T21:22:22+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=validation_agent] completed stage in 0.063s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.063}
+2026-12-22T21:22:22+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] cycle completed SUCCESS in 0.422s (resumed=False, skipped=0)
+2026-12-22T21:22:22.374Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c015 status=SUCCESS resumed=False duration=0.422s
+2026-12-22T21:22:22.389Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T21:22:22.658Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T21:22:22.673Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T21:22:22.676Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T21:22:22.691Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T21:22:22.798Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T21:22:22.813Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T21:22:22.827Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T21:22:22.840Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] workflow run=workflow_run_a90f9c4f-4a2e-4a3d-adc9-c25587edeb70 status=succeeded supersteps=6
+2026-12-22T21:22:22.843Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c015] completed cycle 15 via @future-agi/omega-core
+2026-12-22T21:22:22.844Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T21:37:22.857Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T21:37:22.875Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T21:37:23.727Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_016.csv
+2026-12-22T21:37:23.743Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T21:37:24+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] started fresh cycle with 7 stages
+2026-12-22T21:37:24+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T21:37:24+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T21:37:24+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T21:37:24+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=quality_checks] completed stage in 0.063s metrics={'quality_score': 92.25, 'missing_customer_ids': 510, 'duplicates': 200, 'duration_seconds': 0.063}
+2026-12-22T21:37:24+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T21:37:24+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=anomaly_detection] completed stage in 0.046s metrics={'z_score_outliers': 229, 'iqr_outliers': 342, 'psi_amount': 0.0444, 'duration_seconds': 0.046}
+2026-12-22T21:37:24+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T21:37:24+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T21:37:24+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T21:37:24+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T21:37:24+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T21:37:24+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9428, 'quarantined': 772, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T21:37:24+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T21:37:25+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=validation_agent] completed stage in 0.078s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.078}
+2026-12-22T21:37:25+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] cycle completed SUCCESS in 0.437s (resumed=False, skipped=0)
+2026-12-22T21:37:25.129Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c016 status=SUCCESS resumed=False duration=0.437s
+2026-12-22T21:37:25.146Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T21:37:25.418Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T21:37:25.448Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T21:37:25.450Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T21:37:25.465Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T21:37:25.571Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T21:37:25.587Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T21:37:25.603Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T21:37:25.617Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] workflow run=workflow_run_f6f753ec-d935-4240-9ff7-f90e04be5f4a status=succeeded supersteps=6
+2026-12-22T21:37:25.620Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c016] completed cycle 16 via @future-agi/omega-core
+2026-12-22T21:37:25.621Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T21:52:25.630Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T21:52:25.674Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T21:52:26.541Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_017.csv
+2026-12-22T21:52:26.558Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T21:52:27+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] started fresh cycle with 7 stages
+2026-12-22T21:52:27+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T21:52:27+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=etl_pipeline] completed stage in 0.079s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.079}
+2026-12-22T21:52:27+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T21:52:27+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=quality_checks] completed stage in 0.046s metrics={'quality_score': 92.29, 'missing_customer_ids': 505, 'duplicates': 200, 'duration_seconds': 0.046}
+2026-12-22T21:52:27+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T21:52:27+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 233, 'iqr_outliers': 340, 'psi_amount': 0.0399, 'duration_seconds': 0.047}
+2026-12-22T21:52:27+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T21:52:27+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T21:52:27+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T21:52:27+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=data_quality_agent] completed stage in 0.031s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.031}
+2026-12-22T21:52:27+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T21:52:27+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9427, 'quarantined': 773, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T21:52:27+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T21:52:27+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=validation_agent] completed stage in 0.062s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.062}
+2026-12-22T21:52:27+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] cycle completed SUCCESS in 0.438s (resumed=False, skipped=0)
+2026-12-22T21:52:27.939Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c017 status=SUCCESS resumed=False duration=0.438s
+2026-12-22T21:52:27.955Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T21:52:28.232Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T21:52:28.246Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T21:52:28.249Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T21:52:28.263Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T21:52:28.382Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T21:52:28.398Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T21:52:28.412Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T21:52:28.445Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] workflow run=workflow_run_28e85172-c9b5-476c-91ef-1dbe501c3895 status=succeeded supersteps=6
+2026-12-22T21:52:28.447Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c017] completed cycle 17 via @future-agi/omega-core
+2026-12-22T21:52:28.448Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T22:07:28.459Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T22:07:28.480Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T22:07:29.353Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_018.csv
+2026-12-22T22:07:29.368Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T22:07:30+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] started fresh cycle with 7 stages
+2026-12-22T22:07:30+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T22:07:30+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=etl_pipeline] completed stage in 0.063s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.063}
+2026-12-22T22:07:30+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T22:07:30+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=quality_checks] completed stage in 0.062s metrics={'quality_score': 92.22, 'missing_customer_ids': 512, 'duplicates': 200, 'duration_seconds': 0.062}
+2026-12-22T22:07:30+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T22:07:30+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 230, 'iqr_outliers': 343, 'psi_amount': 0.0438, 'duration_seconds': 0.047}
+2026-12-22T22:07:30+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T22:07:30+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T22:07:30+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T22:07:30+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=data_quality_agent] completed stage in 0.015s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.015}
+2026-12-22T22:07:30+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T22:07:30+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9423, 'quarantined': 777, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T22:07:30+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T22:07:30+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=validation_agent] completed stage in 0.063s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.063}
+2026-12-22T22:07:30+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] cycle completed SUCCESS in 0.437s (resumed=False, skipped=0)
+2026-12-22T22:07:30.797Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c018 status=SUCCESS resumed=False duration=0.437s
+2026-12-22T22:07:30.812Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T22:07:31.083Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T22:07:31.102Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T22:07:31.104Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T22:07:31.121Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T22:07:31.229Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T22:07:31.245Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T22:07:31.261Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T22:07:31.275Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] workflow run=workflow_run_4becf863-d47c-440e-9ab0-20515962974d status=succeeded supersteps=6
+2026-12-22T22:07:31.277Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c018] completed cycle 18 via @future-agi/omega-core
+2026-12-22T22:07:31.278Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T22:22:31.299Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T22:22:31.328Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T22:22:32.203Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_019.csv
+2026-12-22T22:22:32.220Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T22:22:33+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] started fresh cycle with 7 stages
+2026-12-22T22:22:33+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T22:22:33+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T22:22:33+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T22:22:33+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=quality_checks] completed stage in 0.063s metrics={'quality_score': 92.25, 'missing_customer_ids': 509, 'duplicates': 200, 'duration_seconds': 0.063}
+2026-12-22T22:22:33+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T22:22:33+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=anomaly_detection] completed stage in 0.046s metrics={'z_score_outliers': 235, 'iqr_outliers': 327, 'psi_amount': 0.0429, 'duration_seconds': 0.046}
+2026-12-22T22:22:33+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T22:22:33+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=root_cause_analysis] completed stage in 0.032s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.032}
+2026-12-22T22:22:33+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T22:22:33+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=data_quality_agent] completed stage in 0.015s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.015}
+2026-12-22T22:22:33+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T22:22:33+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=repair_agent] completed stage in 0.078s metrics={'repaired': 9424, 'quarantined': 776, 'conserved': True, 'duration_seconds': 0.078}
+2026-12-22T22:22:33+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T22:22:33+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=validation_agent] completed stage in 0.078s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.078}
+2026-12-22T22:22:33+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] cycle completed SUCCESS in 0.438s (resumed=False, skipped=0)
+2026-12-22T22:22:33.603Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c019 status=SUCCESS resumed=False duration=0.438s
+2026-12-22T22:22:33.620Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T22:22:33.885Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T22:22:33.920Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T22:22:33.922Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T22:22:33.939Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T22:22:34.047Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T22:22:34.070Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T22:22:34.087Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T22:22:34.101Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] workflow run=workflow_run_6c185f78-ac4e-4c3b-9528-12d1f4232476 status=succeeded supersteps=6
+2026-12-22T22:22:34.104Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c019] completed cycle 19 via @future-agi/omega-core
+2026-12-22T22:22:34.105Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T22:37:34.124Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T22:37:34.153Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T22:37:35.036Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_020.csv
+2026-12-22T22:37:35.051Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T22:37:35+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] started fresh cycle with 7 stages
+2026-12-22T22:37:35+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T22:37:35+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=etl_pipeline] completed stage in 0.063s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.063}
+2026-12-22T22:37:35+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T22:37:36+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=quality_checks] completed stage in 0.046s metrics={'quality_score': 92.25, 'missing_customer_ids': 509, 'duplicates': 200, 'duration_seconds': 0.046}
+2026-12-22T22:37:36+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T22:37:36+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=anomaly_detection] completed stage in 0.047s metrics={'z_score_outliers': 225, 'iqr_outliers': 325, 'psi_amount': 0.0365, 'duration_seconds': 0.047}
+2026-12-22T22:37:36+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T22:37:36+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T22:37:36+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T22:37:36+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T22:37:36+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T22:37:36+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=repair_agent] completed stage in 0.062s metrics={'repaired': 9426, 'quarantined': 774, 'conserved': True, 'duration_seconds': 0.062}
+2026-12-22T22:37:36+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T22:37:36+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=validation_agent] completed stage in 0.078s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.078}
+2026-12-22T22:37:36+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] cycle completed SUCCESS in 0.438s (resumed=False, skipped=0)
+2026-12-22T22:37:36.447Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c020 status=SUCCESS resumed=False duration=0.438s
+2026-12-22T22:37:36.464Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T22:37:36.744Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T22:37:36.760Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T22:37:36.763Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T22:37:36.778Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T22:37:36.886Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T22:37:36.902Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T22:37:36.920Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T22:37:36.945Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] workflow run=workflow_run_4e8f39a9-fa00-4b8b-b089-ecdab1ebe95f status=succeeded supersteps=6
+2026-12-22T22:37:36.948Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c020] completed cycle 20 via @future-agi/omega-core
+2026-12-22T22:37:36.951Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T22:52:36.961Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T22:52:36.984Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T22:52:37.912Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_021.csv
+2026-12-22T22:52:37.929Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T22:52:38+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] started fresh cycle with 7 stages
+2026-12-22T22:52:38+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T22:52:38+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=etl_pipeline] completed stage in 0.078s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.078}
+2026-12-22T22:52:38+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T22:52:38+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=quality_checks] completed stage in 0.047s metrics={'quality_score': 92.33, 'missing_customer_ids': 502, 'duplicates': 200, 'duration_seconds': 0.047}
+2026-12-22T22:52:38+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T22:52:39+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=anomaly_detection] completed stage in 0.062s metrics={'z_score_outliers': 230, 'iqr_outliers': 317, 'psi_amount': 0.0438, 'duration_seconds': 0.062}
+2026-12-22T22:52:39+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T22:52:39+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=root_cause_analysis] completed stage in 0.032s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.032}
+2026-12-22T22:52:39+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T22:52:39+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T22:52:39+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T22:52:39+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=repair_agent] completed stage in 0.062s metrics={'repaired': 9425, 'quarantined': 775, 'conserved': True, 'duration_seconds': 0.062}
+2026-12-22T22:52:39+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T22:52:39+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=validation_agent] completed stage in 0.062s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.062}
+2026-12-22T22:52:39+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] cycle completed SUCCESS in 0.438s (resumed=False, skipped=0)
+2026-12-22T22:52:39.361Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c021 status=SUCCESS resumed=False duration=0.438s
+2026-12-22T22:52:39.378Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T22:52:39.658Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T22:52:39.687Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T22:52:39.689Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T22:52:39.705Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T22:52:39.816Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T22:52:39.833Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T22:52:39.851Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T22:52:39.865Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] workflow run=workflow_run_980cb744-91c9-4aad-9100-6978c9a05dbb status=succeeded supersteps=6
+2026-12-22T22:52:39.867Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c021] completed cycle 21 via @future-agi/omega-core
+2026-12-22T22:52:39.868Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T23:07:39.884Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T23:07:39.906Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T23:07:40.801Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_022.csv
+2026-12-22T23:07:40.817Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T23:07:41+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] started fresh cycle with 7 stages
+2026-12-22T23:07:41+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T23:07:41+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=etl_pipeline] completed stage in 0.062s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.062}
+2026-12-22T23:07:41+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T23:07:41+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=quality_checks] completed stage in 0.063s metrics={'quality_score': 92.2, 'missing_customer_ids': 511, 'duplicates': 200, 'duration_seconds': 0.063}
+2026-12-22T23:07:41+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T23:07:41+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=anomaly_detection] completed stage in 0.046s metrics={'z_score_outliers': 223, 'iqr_outliers': 342, 'psi_amount': 0.0385, 'duration_seconds': 0.046}
+2026-12-22T23:07:41+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T23:07:41+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=root_cause_analysis] completed stage in 0.016s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.016}
+2026-12-22T23:07:41+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T23:07:41+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T23:07:41+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T23:07:42+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=repair_agent] completed stage in 0.062s metrics={'repaired': 9422, 'quarantined': 778, 'conserved': True, 'duration_seconds': 0.062}
+2026-12-22T23:07:42+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T23:07:42+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=validation_agent] completed stage in 0.062s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.062}
+2026-12-22T23:07:42+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] cycle completed SUCCESS in 0.422s (resumed=False, skipped=0)
+2026-12-22T23:07:42.233Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c022 status=SUCCESS resumed=False duration=0.422s
+2026-12-22T23:07:42.271Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T23:07:42.567Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T23:07:42.584Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T23:07:42.587Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T23:07:42.606Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T23:07:42.716Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T23:07:42.733Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T23:07:42.750Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T23:07:42.765Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] workflow run=workflow_run_f430fb67-c071-431a-8e20-5116ce283249 status=succeeded supersteps=6
+2026-12-22T23:07:42.767Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c022] completed cycle 22 via @future-agi/omega-core
+2026-12-22T23:07:42.768Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T23:22:42.790Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T23:22:42.861Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T23:22:44.554Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_023.csv
+2026-12-22T23:22:44.599Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T23:22:45+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] started fresh cycle with 7 stages
+2026-12-22T23:22:45+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T23:22:46+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=etl_pipeline] completed stage in 0.094s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.094}
+2026-12-22T23:22:46+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T23:22:46+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=quality_checks] completed stage in 0.078s metrics={'quality_score': 92.19, 'missing_customer_ids': 513, 'duplicates': 200, 'duration_seconds': 0.078}
+2026-12-22T23:22:46+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T23:22:46+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=anomaly_detection] completed stage in 0.11s metrics={'z_score_outliers': 225, 'iqr_outliers': 360, 'psi_amount': 0.0463, 'duration_seconds': 0.11}
+2026-12-22T23:22:46+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T23:22:46+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=root_cause_analysis] completed stage in 0.047s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.047}
+2026-12-22T23:22:46+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T23:22:46+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=data_quality_agent] completed stage in 0.031s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.031}
+2026-12-22T23:22:46+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T23:22:46+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=repair_agent] completed stage in 0.172s metrics={'repaired': 9422, 'quarantined': 778, 'conserved': True, 'duration_seconds': 0.172}
+2026-12-22T23:22:46+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T23:22:46+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=validation_agent] completed stage in 0.141s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.141}
+2026-12-22T23:22:46+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] cycle completed SUCCESS in 0.875s (resumed=False, skipped=0)
+2026-12-22T23:22:46.981Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c023 status=SUCCESS resumed=False duration=0.875s
+2026-12-22T23:22:47.035Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T23:22:47.473Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T23:22:47.526Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T23:22:47.531Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T23:22:47.579Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T23:22:47.831Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T23:22:47.862Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T23:22:47.891Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T23:22:47.916Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] workflow run=workflow_run_555678e9-1f9e-46e5-88b9-3e03581b9850 status=succeeded supersteps=6
+2026-12-22T23:22:47.920Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c023] completed cycle 23 via @future-agi/omega-core
+2026-12-22T23:22:47.921Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 900s until next cycle
+2026-12-22T23:37:47.933Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] starting native Omega AgentWorkflowRunner (workflow=datapulse-night-shift)
+2026-12-22T23:37:47.967Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] checkpoint superstep=0 phase=after_superstep completed=[start] next=[generate_batch]
+2026-12-22T23:37:49.609Z [INFO] [BatchIngestAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=generate_batch] Baseline written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\baseline\baseline_transactions.csv
+Dirty batch written to: C:\Users\ramesh\.gemini\antigravity\scratch\DataPulse\data\raw\batch_024.csv
+2026-12-22T23:37:49.643Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] checkpoint superstep=1 phase=after_superstep completed=[start,generate_batch] next=[run_datapulse_pipeline]
+2026-12-22T23:37:51+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] started fresh cycle with 7 stages
+2026-12-22T23:37:51+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=etl_pipeline] starting stage (attempt 1/3)
+2026-12-22T23:37:51+00:00 [INFO] [ETLAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=etl_pipeline] completed stage in 0.141s metrics={'record_count': 10200, 'schema_drift': True, 'duration_seconds': 0.141}
+2026-12-22T23:37:51+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=quality_checks] starting stage (attempt 1/3)
+2026-12-22T23:37:51+00:00 [INFO] [QualityEngine] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=quality_checks] completed stage in 0.109s metrics={'quality_score': 92.22, 'missing_customer_ids': 513, 'duplicates': 200, 'duration_seconds': 0.109}
+2026-12-22T23:37:51+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=anomaly_detection] starting stage (attempt 1/3)
+2026-12-22T23:37:51+00:00 [INFO] [AnomalyAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=anomaly_detection] completed stage in 0.094s metrics={'z_score_outliers': 230, 'iqr_outliers': 332, 'psi_amount': 0.0391, 'duration_seconds': 0.094}
+2026-12-22T23:37:51+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=root_cause_analysis] starting stage (attempt 1/3)
+2026-12-22T23:37:51+00:00 [INFO] [InvestigationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=root_cause_analysis] completed stage in 0.031s metrics={'total_findings': 5, 'high_severity_count': 3, 'duration_seconds': 0.031}
+2026-12-22T23:37:51+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=data_quality_agent] starting stage (attempt 1/3)
+2026-12-22T23:37:51+00:00 [INFO] [DataQualityAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=data_quality_agent] completed stage in 0.016s metrics={'risk_level': 'HIGH', 'actions': 6, 'duration_seconds': 0.016}
+2026-12-22T23:37:51+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=repair_agent] starting stage (attempt 1/3)
+2026-12-22T23:37:51+00:00 [INFO] [DataRepairAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=repair_agent] completed stage in 0.156s metrics={'repaired': 9425, 'quarantined': 775, 'conserved': True, 'duration_seconds': 0.156}
+2026-12-22T23:37:51+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=validation_agent] starting stage (attempt 1/3)
+2026-12-22T23:37:51+00:00 [INFO] [DataValidationAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=validation_agent] completed stage in 0.125s metrics={'status': 'PASSED', 'passed': 8, 'failed': 0, 'duration_seconds': 0.125}
+2026-12-22T23:37:51+00:00 [INFO] [Coordinator] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] cycle completed SUCCESS in 0.875s (resumed=False, skipped=0)
+2026-12-22T23:37:52.105Z [INFO] [DataPulseCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=run_datapulse_pipeline] [PIPELINE] cycle=omega-shift-2026-12-22T17-51-40-907Z-c024 status=SUCCESS resumed=False duration=0.875s
+2026-12-22T23:37:52.144Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] checkpoint superstep=2 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline] next=[check_sonarqube_gate]
+2026-12-22T23:37:52.671Z [INFO] [SonarGuardAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=check_sonarqube_gate] [SONARQUBE] status=NOT_CONFIGURED message=Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+2026-12-22T23:37:52.712Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] checkpoint superstep=3 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate] next=[tirion_handoff_if_needed]
+2026-12-22T23:37:52.716Z [INFO] [TirionHandoffAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=tirion_handoff_if_needed] no remediation needed (sonar_status=NOT_CONFIGURED)
+2026-12-22T23:37:52.744Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] checkpoint superstep=4 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed] next=[refresh_morning_report]
+2026-12-22T23:37:52.982Z [INFO] [MorningReportAgent] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] [stage=refresh_morning_report] [MORNING_REPORT] attention_items=2
+2026-12-22T23:37:53.039Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] checkpoint superstep=5 phase=after_superstep completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T23:37:53.093Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] checkpoint superstep=5 phase=finished completed=[start,generate_batch,run_datapulse_pipeline,check_sonarqube_gate,tirion_handoff_if_needed,refresh_morning_report] next=[]
+2026-12-22T23:37:53.139Z [INFO] [OmegaRuntime] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] workflow run=workflow_run_0ec22354-a95b-43ac-8b97-5a32ebd74ce2 status=succeeded supersteps=6
+2026-12-22T23:37:53.147Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z-c024] completed cycle 24 via @future-agi/omega-core
+2026-12-22T23:37:53.149Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] sleeping 828s until next cycle
+2026-12-22T23:51:40.924Z [INFO] [OmegaCrew] [cycle=omega-shift-2026-12-22T17-51-40-907Z] finished status=COMPLETED completed=24 failed=0 resumed=0

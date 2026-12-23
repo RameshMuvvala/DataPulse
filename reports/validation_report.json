@@ -1,0 +1,50 @@
+{
+  "stage": "validation_agent",
+  "agent": "DataValidationAgent",
+  "generated_at": "2026-12-22T23:37:51+00:00",
+  "status": "PASSED",
+  "checks_passed": 8,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "check": "schema_complete",
+      "status": "PASSED",
+      "details": "missing_columns=[]"
+    },
+    {
+      "check": "no_missing_customer_ids",
+      "status": "PASSED",
+      "details": "missing_customer_ids=0"
+    },
+    {
+      "check": "unique_transaction_ids",
+      "status": "PASSED",
+      "details": "duplicate_transaction_ids=0"
+    },
+    {
+      "check": "valid_amounts",
+      "status": "PASSED",
+      "details": "invalid_amounts=0"
+    },
+    {
+      "check": "valid_quantities",
+      "status": "PASSED",
+      "details": "invalid_quantities=0"
+    },
+    {
+      "check": "valid_dates",
+      "status": "PASSED",
+      "details": "invalid_dates=0"
+    },
+    {
+      "check": "record_conservation",
+      "status": "PASSED",
+      "details": "processed=10200 repaired=9425 quarantined=775"
+    },
+    {
+      "check": "outlier_review_tracking",
+      "status": "PASSED",
+      "details": "needs_outlier_review_present=True"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node.js / TypeScript
+node_modules/
+omega_crew/dist/
+.omega/
+
+# Secrets & environment (NEVER commit!)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Runtime & generated scratch artifacts
+state/
+logs/*.log
+data/raw/batch_*.csv
+data/processed/*.csv
+data/repaired/*.csv
+data/quarantined/*.csv
+*.tmp
+
+# Keep directory placeholders and real evidence logs in runs/
+!runs/.gitkeep
+!runs/*.log
+!runs/*.jsonl
+!reports/.gitkeep
+!reports/morning_report.md
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

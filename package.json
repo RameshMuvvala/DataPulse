@@ -1,0 +1,27 @@
+{
+  "name": "datapulse-night-shift",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DataPulse autonomous data-quality agent crew orchestrated for the WeMakeDevs Night Shift Hackathon.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node omega_crew/dist/crew.js",
+    "shift": "node omega_crew/dist/crew.js --hours 6 --interval-seconds 900",
+    "test:recovery": "node omega_crew/dist/crew.js --max-cycles 1 --step-delay 2",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "latest",
+    "@future-agi/omega-memory": "latest",
+    "@future-agi/omega-sdk": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

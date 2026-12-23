@@ -1,0 +1,33 @@
+{
+  "stage": "etl_pipeline",
+  "generated_at": "2026-12-22T23:37:51+00:00",
+  "source_file": "C:\\Users\\ramesh\\.gemini\\antigravity\\scratch\\DataPulse\\data\\raw\\batch_024.csv",
+  "processed_file": "C:\\Users\\ramesh\\.gemini\\antigravity\\scratch\\DataPulse\\data\\processed\\processed_transactions.csv",
+  "record_count": 10200,
+  "schema": {
+    "expected_columns": [
+      "transaction_id",
+      "customer_id",
+      "transaction_amount",
+      "quantity",
+      "product_category",
+      "transaction_date",
+      "payment_method"
+    ],
+    "observed_columns": [
+      "transaction_id",
+      "customer_id",
+      "txn_amount",
+      "quantity",
+      "product_category",
+      "transaction_date",
+      "payment_method"
+    ],
+    "detected_renames": {
+      "txn_amount": "transaction_amount"
+    },
+    "missing_columns": [],
+    "unexpected_columns": [],
+    "has_schema_drift": true
+  }
+}

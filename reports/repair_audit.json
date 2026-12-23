@@ -1,0 +1,22 @@
+{
+  "stage": "repair_agent",
+  "agent": "DataRepairAgent",
+  "generated_at": "2026-12-22T23:37:51+00:00",
+  "input_records": 10200,
+  "repaired_records": 9425,
+  "quarantined_records": 775,
+  "record_conservation_match": true,
+  "normalized_cells": 0,
+  "outliers_tracked_in_repaired": 303,
+  "quarantine_reason_counts": {
+    "missing_transaction_id": 0,
+    "duplicate_transaction_id": 200,
+    "missing_customer_id": 513,
+    "invalid_amount": 27,
+    "invalid_quantity": 26,
+    "invalid_date": 28,
+    "missing_category": 0
+  },
+  "repaired_file": "C:\\Users\\ramesh\\.gemini\\antigravity\\scratch\\DataPulse\\data\\repaired\\repaired_transactions.csv",
+  "quarantined_file": "C:\\Users\\ramesh\\.gemini\\antigravity\\scratch\\DataPulse\\data\\quarantined\\quarantined_transactions.csv"
+}

@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-22T23:37:52+00:00",
+  "shift_stats": {
+    "total_recorded_runs": 27,
+    "failed_runs": 0,
+    "resumed_runs": 1
+  },
+  "latest_cycle": {
+    "total_records": 10200,
+    "quality_score": 92.22,
+    "repaired_records": 9425,
+    "quarantined_records": 775,
+    "record_conservation_match": true,
+    "z_score_outliers": 230,
+    "iqr_outliers": 332,
+    "psi_amount": 0.0391,
+    "psi_amount_status": "STABLE",
+    "validation_status": "PASSED",
+    "validation_passed": 8,
+    "validation_failed": 0,
+    "high_severity_findings": 3
+  },
+  "sonarqube": {
+    "checked_at": "2026-12-22T23:37:52+00:00",
+    "status": "NOT_CONFIGURED",
+    "project_key": null,
+    "branch": "main",
+    "open_issues": null,
+    "message": "Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud."
+  },
+  "needs_attention": [
+    "775 records were quarantined and require human review (reasons: {'missing_transaction_id': 0, 'duplicate_transaction_id': 200, 'missing_customer_id': 513, 'invalid_amount': 27, 'invalid_quantity': 26, 'invalid_date': 28, 'missing_category': 0}).",
+    "SonarQube Cloud status is NOT_CONFIGURED \u2014 confirm quality gate on `main`."
+  ]
+}
