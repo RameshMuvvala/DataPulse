@@ -140,5 +140,17 @@ def append_run_log(
 def resolve_raw_csv(raw_path: str | None = None) -> Path:
     """Resolve the active raw transaction CSV path."""
     if raw_path:
-        return Path(raw_path)
+        return validate_data_path(raw_path)
     return RAW_DIR / "transactions.csv"
+
+
+def validate_data_path(raw_path: str, allowed_root: Path | None = None) -> Path:
+    """Validate a CLI-supplied CSV path stays inside the allowed data directory."""
+    root = (allowed_root or DATA_DIR).resolve()
+    candidate = Path(raw_path)
+    resolved = candidate.resolve(strict=False) if candidate.is_absolute() else (PROJECT_ROOT / candidate).resolve(strict=False)
+    if resolved.suffix.lower() != ".csv":
+        raise ValueError(f"Only .csv paths are allowed: {raw_path}")
+    if not resolved.is_relative_to(root):
+        raise ValueError(f"Path must reside within {root}: {raw_path}")
+    return resolved

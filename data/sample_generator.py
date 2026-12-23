@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from agents.common import BASELINE_DIR, RAW_DIR, ensure_directories
+from agents.common import BASELINE_DIR, RAW_DIR, ensure_directories, validate_data_path
 
 CATEGORIES = ("Electronics", "Groceries", "Apparel", "Home", "Books")
 PAYMENT_METHODS = ("Card", "UPI", "NetBanking", "Wallet")
@@ -129,7 +129,7 @@ def main() -> None:
 
     baseline_path = generate_baseline()
     batch_path = generate_dirty_batch(
-        output_path=Path(args.output) if args.output else None,
+        output_path=validate_data_path(args.output) if args.output else None,
         n_rows=args.rows,
         seed=args.seed,
         inject_schema_drift=not args.no_drift,

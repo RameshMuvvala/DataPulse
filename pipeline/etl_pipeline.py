@@ -17,6 +17,7 @@ from agents.common import (
     ensure_directories,
     resolve_raw_csv,
     utc_now_iso,
+    validate_data_path,
 )
 from data.sample_generator import generate_baseline, generate_dirty_batch
 
@@ -107,8 +108,8 @@ def main() -> None:
     args = parser.parse_args()
 
     result = run_etl(
-        raw_csv=Path(args.input) if args.input else None,
-        processed_csv=Path(args.output) if args.output else None,
+        raw_csv=validate_data_path(args.input) if args.input else None,
+        processed_csv=validate_data_path(args.output) if args.output else None,
     )
     print(
         f"[ETL] Prepared {result['record_count']} records "

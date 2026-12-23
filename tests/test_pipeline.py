@@ -5,6 +5,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pandas as pd
+import pytest
+
+from agents.common import DATA_DIR, validate_data_path
 
 from agents.data_quality_agent import run_data_quality_agent
 from agents.morning_report import generate_morning_report
@@ -111,3 +114,14 @@ def test_full_seven_stage_pipeline_conserves_records_and_passes_validation(tmp_p
     )
     assert (tmp_path / "morning_report.md").exists()
     assert morning["latest_cycle"]["validation_status"] == "PASSED"
+
+
+def test_validate_data_path_blocks_traversal() -> None:
+    safe_path = validate_data_path(str(DATA_DIR / "raw" / "batch_001.csv"))
+    assert safe_path.name == "batch_001.csv"
+
+    with pytest.raises(ValueError):
+        validate_data_path("../outside.csv")
+
+    with pytest.raises(ValueError):
+        validate_data_path(str(DATA_DIR / "raw" / "not_a_csv.txt"))
