@@ -125,3 +125,39 @@ def test_validate_data_path_blocks_traversal() -> None:
 
     with pytest.raises(ValueError):
         validate_data_path(str(DATA_DIR / "raw" / "not_a_csv.txt"))
+
+
+def test_duplicate_transaction_ids_quarantined_with_reason(tmp_path: Path) -> None:
+    """Verify duplicate transaction IDs are quarantined with reason 'duplicate_transaction_id'."""
+    processed_csv = tmp_path / "processed_duplicates.csv"
+    df = pd.DataFrame(
+        {
+            "transaction_id": ["T001", "T002", "T001", "T003"],
+            "customer_id": ["C001", "C002", "C001", "C003"],
+            "transaction_amount": [100.0, 200.0, 100.0, 300.0],
+            "quantity": [1, 2, 1, 3],
+            "product_category": ["Electronics", "Books", "Electronics", "Home"],
+            "transaction_date": ["2026-12-22", "2026-12-22", "2026-12-22", "2026-12-22"],
+            "payment_method": ["Card", "UPI", "Card", "Wallet"],
+        }
+    )
+    df.to_csv(processed_csv, index=False)
+
+    repaired_csv = tmp_path / "repaired_duplicates.csv"
+    quarantined_csv = tmp_path / "quarantined_duplicates.csv"
+    audit_path = tmp_path / "repair_audit.json"
+
+    audit = run_repair_agent(
+        processed_csv=processed_csv,
+        repaired_csv=repaired_csv,
+        quarantined_csv=quarantined_csv,
+        audit_report_path=audit_path,
+    )
+    assert audit["record_conservation_match"] is True
+    assert audit["repaired_records"] == 3
+    assert audit["quarantined_records"] == 1
+    assert audit["quarantine_reason_counts"]["duplicate_transaction_id"] == 1
+
+    quar_df = pd.read_csv(quarantined_csv)
+    assert list(quar_df["transaction_id"]) == ["T001"]
+    assert "duplicate_transaction_id" in str(quar_df.loc[0, "quarantine_reason"])
