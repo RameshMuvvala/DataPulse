@@ -1,6 +1,6 @@
 # DataPulse — Night Shift Morning Report
 
-Generated: `2026-12-22T23:37:52+00:00`
+Generated: `2026-12-23T00:28:32+00:00`
 
 ## Shift Summary
 - Total recorded runs: **27**
@@ -18,12 +18,11 @@ Generated: `2026-12-22T23:37:52+00:00`
 - Validation gate: **PASSED** (8 passed, 0 failed)
 
 ## SonarQube Cloud Status
-- Status: **NOT_CONFIGURED**
-- Detail: Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud.
+- Status: **OK**
+- Detail: Quality gate status: OK; open issues: 0.
 
 ## What Went Wrong / Needs Your Attention
 - 775 records were quarantined and require human review (reasons: {'missing_transaction_id': 0, 'duplicate_transaction_id': 200, 'missing_customer_id': 513, 'invalid_amount': 27, 'invalid_quantity': 26, 'invalid_date': 28, 'missing_category': 0}).
-- SonarQube Cloud status is NOT_CONFIGURED — confirm quality gate on `main`.
 
 ## Evidence Files
 - Run log: `runs/night-shift.log` and `runs/night-shift.jsonl`

@@ -1,38 +1,9 @@
 {
-  "checked_at": "2026-12-23T00:20:13+00:00",
-  "status": "NONE",
+  "checked_at": "2026-12-23T00:28:31+00:00",
+  "status": "OK",
   "project_key": "RameshMuvvala_DataPulse",
   "branch": "main",
-  "open_issues": 4,
-  "top_issues": [
-    {
-      "key": "AaKgQqVOyhlVb78TfDfa",
-      "severity": "MAJOR",
-      "rule": "githubactions:S8541",
-      "component": "RameshMuvvala_DataPulse:.github/workflows/ci.yml",
-      "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here."
-    },
-    {
-      "key": "AaKgQqVOyhlVb78TfDfb",
-      "severity": "MAJOR",
-      "rule": "githubactions:S8544",
-      "component": "RameshMuvvala_DataPulse:.github/workflows/ci.yml",
-      "message": "Using dependencies without locking resolved versions is security-sensitive."
-    },
-    {
-      "key": "AaKgQqVQyhlVb78TfDfc",
-      "severity": "MAJOR",
-      "rule": "pythonsecurity:S8707",
-      "component": "RameshMuvvala_DataPulse:data/sample_generator.py",
-      "message": "Path Traversal via faulty LLM-supplied CLI arguments in sample_generator.generate_dirty_batch()"
-    },
-    {
-      "key": "AaKgQqUVyhlVb78TfDfZ",
-      "severity": "MAJOR",
-      "rule": "pythonsecurity:S8707",
-      "component": "RameshMuvvala_DataPulse:pipeline/etl_pipeline.py",
-      "message": "Path Traversal via faulty LLM-supplied CLI arguments in etl_pipeline.run_etl()"
-    }
-  ],
-  "message": "Quality gate status: NONE; open issues: 4."
+  "open_issues": 0,
+  "top_issues": [],
+  "message": "Quality gate status: OK; open issues: 0."
 }

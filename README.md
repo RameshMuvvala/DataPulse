@@ -115,11 +115,11 @@ Update `sonar.projectKey` and `sonar.organization` in `sonar-project.properties`
 - [x] Atomic disk checkpointing & crash-recovery orchestration
 - [x] Morning Report generator & Streamlit dashboard
 - [x] MIT `LICENSE`, `.gitignore`, `.env.example`, `sonar-project.properties`
-- [x] Tirion `v0.6.0.998` and Omega `1.9.0` installed locally
+- [x] Tirion `v0.6.0.998` (`ollama/qwen3.5:4b`) and Omega `1.9.0` installed locally
 - [x] Native `@future-agi/omega-core@1.9.0` workflow (`AgentWorkflowRunner` + `FileWorkflowRunStore` + `runner.resume()`) wired, built (`npm run build`), and pull-the-plug verified
 - [x] Live **6-hour consecutive unattended run** completed (`omega-shift-2026-12-22T17-51-40-907Z`: `2026-12-22T17:51:40.913Z` → `2026-12-22T23:51:40.924Z`, **24/24 cycles succeeded, 0 failed**, 792 log lines in `runs/night-shift.log`)
-- [ ] Tirion used in repo (`/config vortex`) for review & SonarQube Cloud connection
-- [ ] Public GitHub repo pushed & SonarQube Cloud quality gate passing on `main`
+- [x] Public GitHub repo pushed ([RameshMuvvala/DataPulse](https://github.com/RameshMuvvala/DataPulse)) & **SonarQube Cloud unmodified `Sonar way` quality gate `PASSED`** ([A / A / A, 0 open issues, 0.0% duplications](https://sonarcloud.io/summary/overall?id=RameshMuvvala_DataPulse&branch=main))
+- [ ] Tirion connected via `/config vortex` & used on a visible repo task for the demo video
 - [ ] Recorded pull-the-plug demo video (≤ 3 min) & feedback form submitted
 
 ## License

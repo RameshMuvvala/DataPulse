@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:37:52+00:00",
+  "generated_at": "2026-12-23T00:28:32+00:00",
   "shift_stats": {
     "total_recorded_runs": 27,
     "failed_runs": 0,
@@ -21,15 +21,15 @@
     "high_severity_findings": 3
   },
   "sonarqube": {
-    "checked_at": "2026-12-22T23:37:52+00:00",
-    "status": "NOT_CONFIGURED",
-    "project_key": null,
+    "checked_at": "2026-12-23T00:28:31+00:00",
+    "status": "OK",
+    "project_key": "RameshMuvvala_DataPulse",
     "branch": "main",
-    "open_issues": null,
-    "message": "Set SONAR_PROJECT_KEY (and SONAR_TOKEN if private) in .env to poll SonarQube Cloud."
+    "open_issues": 0,
+    "top_issues": [],
+    "message": "Quality gate status: OK; open issues: 0."
   },
   "needs_attention": [
-    "775 records were quarantined and require human review (reasons: {'missing_transaction_id': 0, 'duplicate_transaction_id': 200, 'missing_customer_id': 513, 'invalid_amount': 27, 'invalid_quantity': 26, 'invalid_date': 28, 'missing_category': 0}).",
-    "SonarQube Cloud status is NOT_CONFIGURED \u2014 confirm quality gate on `main`."
+    "775 records were quarantined and require human review (reasons: {'missing_transaction_id': 0, 'duplicate_transaction_id': 200, 'missing_customer_id': 513, 'invalid_amount': 27, 'invalid_quantity': 26, 'invalid_date': 28, 'missing_category': 0})."
   ]
 }
